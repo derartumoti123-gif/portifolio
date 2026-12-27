@@ -1,39 +1,96 @@
 <!DOCTYPE html>
-<html 
+<html lang="en">
 <head>
-    <title>
-        my website
-    </title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Derartu Moti — Frontend Developer</title>
+  <meta name="description" content="Portfolio of Derartu Moti, Frontend Developer working with HTML, CSS and JavaScript." />
+
+  <!-- Fonts from the design prompt (Plus Jakarta Sans + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    <header>
-        <nav>this is my frist website to be seen by everyone</nav>
-        <script>
-            alert("hello dero");
-        </script>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    </header>
-    <main>
-        <section id="hero">
+  <!-- 1) Navbar -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top">DM<span class="accent">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        </section>
-        <section id="about">
+  <main id="main">
+    <!-- 2) Hero: name + role + one clear action -->
+    <section class="hero container" id="top">
+      <p class="eyebrow" id="hero-role"></p>
+      <h1>Hi, I'm <span class="accent" id="hero-name"></span>.</h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <!-- Shown automatically when you set profile.cv in js/projects-data.js -->
+        <a class="btn btn-ghost" href="assets/CV.pdf" id="cv-link" hidden>CV</a>
+      </div>
+    </section>
 
-        </section>
-        <section id="skills">
+    <!-- 3) About + tech skills grid -->
+    <section class="section container" id="about">
+      <div class="section-head">
+        <p class="eyebrow">01 / About</p>
+        <h2>Building clean interfaces from the ground up</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-text" id="about-bio"></p>
+        <div class="card skills-card">
+          <h3>Tech Skills</h3>
+          <ul class="skills-grid" id="skills-grid"></ul>
+        </div>
+      </div>
+    </section>
 
-        </section>
-        <section id="projects">
+    <!-- 4) Bento project cards rendered from js/projects-data.js -->
+    <section class="section container" id="projects">
+      <div class="section-head">
+        <p class="eyebrow">02 / Selected Work</p>
+        <h2>Projects</h2>
+        <p class="section-note" id="projects-note"></p>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
 
-        </section>
-        <section id="conact">
+    <!-- 5) Contact + footer -->
+    <section class="section container" id="contact">
+      <div class="card contact-card">
+        <p class="eyebrow">03 / Contact</p>
+        <h2>Let's build something together</h2>
+        <p id="contact-text"></p>
+        <div class="hero-actions" style="justify-content: center">
+          <a class="btn btn-primary" id="contact-email" href="#">Email Me</a>
+          <!-- Shown automatically when you set profile.telegram in js/projects-data.js -->
+          <a class="btn btn-ghost" id="contact-telegram" href="#" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
+          <!-- GitHub is an address/link, placed under Contact (not listed as a skill) -->
+          <a class="btn btn-ghost" id="contact-github" href="#" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        </section>
-    </main>
-    <footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy"></span>
+      <span class="mono">HTML · CSS · JS</span>
+    </div>
+  </footer>
 
-    </footer>
-
-    
+  <!-- ES module: requires Live Server (localhost:5500), not file:// -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
